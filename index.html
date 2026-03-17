@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Premium developer portfolio showcasing full stack engineering projects, skills, and achievements."
+    />
+    <title>Alex Carter | Full Stack Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="welcome-gate" id="welcomeGate" aria-hidden="false">
+      <div class="welcome-overlay"></div>
+      <section class="welcome-card">
+        <p class="welcome-kicker">Initializing Portfolio Experience</p>
+        <h2 id="welcomeTitle">Welcome</h2>
+        <p id="welcomeLine">Booting product interface...</p>
+        <div class="welcome-intents" id="welcomeIntents">
+          <button type="button" class="welcome-intent-btn active" data-intent="recruiter">I'm a Recruiter</button>
+          <button type="button" class="welcome-intent-btn" data-intent="engineer">I'm an Engineer</button>
+          <button type="button" class="welcome-intent-btn" data-intent="founder">I'm a Founder</button>
+        </div>
+        <div class="welcome-proof">
+          <span>42% latency reduction</span>
+          <span>99.95% uptime delivery</span>
+          <span>28+ shipped projects</span>
+        </div>
+        <small id="welcomeTip">Personalizing your walkthrough...</small>
+        <div class="welcome-countdown" id="welcomeCountdown">Auto-enter ready in 12s</div>
+        <div class="welcome-progress">
+          <span id="welcomeProgressFill"></span>
+        </div>
+        <div class="welcome-paths" id="welcomePaths">
+          <button type="button" class="welcome-path-btn active" data-path="fast">Fast Recruiter Path</button>
+          <button type="button" class="welcome-path-btn" data-path="deep">Deep Engineering Path</button>
+          <button type="button" class="welcome-path-btn" data-path="live">Live Product Path</button>
+        </div>
+        <div class="welcome-checklist" id="welcomeChecklist">
+          <div class="check-item" data-check="intent">Intent selected</div>
+          <div class="check-item" data-check="path">Path selected</div>
+          <div class="check-item" data-check="name">Name added (optional)</div>
+        </div>
+        <div class="welcome-spotlight" id="welcomeSpotlight">Spotlight: Systems architecture with measurable product outcomes.</div>
+        <div class="welcome-input">
+          <label for="visitorNameInput">Your Name (optional)</label>
+          <input id="visitorNameInput" type="text" placeholder="Type your name..." maxlength="32" />
+        </div>
+        <div class="welcome-actions">
+          <button class="btn btn-primary ripple" id="enterPortfolioBtn" type="button">Enter Portfolio</button>
+          <button class="btn btn-ghost ripple" id="skipWelcomeBtn" type="button">Skip Intro</button>
+          <button class="btn btn-small ripple" id="welcomeSurpriseBtn" type="button">Surprise Me</button>
+          <button class="btn btn-small ripple" id="welcomeThemePreviewBtn" type="button">Preview Themes</button>
+          <button class="btn btn-small ripple" id="welcomeCompactBtn" type="button">Compact Overlay</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="scroll-progress" id="scrollProgress"></div>
+    <div class="announcement-bar">
+      <div class="announcement-track">
+        <span>Full Stack Developer</span>
+        <span>Building scalable systems</span>
+        <span>AI enthusiast</span>
+        <span>Cloud-native products</span>
+        <span>API-first architecture</span>
+        <span>Full Stack Developer</span>
+        <span>Building scalable systems</span>
+        <span>AI enthusiast</span>
+        <span>Cloud-native products</span>
+        <span>API-first architecture</span>
+      </div>
+    </div>
+
+    <header class="nav-shell" id="navbar">
+      <nav class="container nav">
+        <a class="brand" href="#hero">AC.dev</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">Menu</button>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#timeline">Timeline</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="nav-tools">
+          <button class="accent-toggle ripple" id="accentToggle" aria-label="Open accent colors" title="Accent colors">●</button>
+          <div class="nav-clock" id="navClock" aria-label="Current time">--:--</div>
+          <div class="net-status" id="netStatus" aria-label="Network status">Online</div>
+          <div class="mode-control">
+            <button class="mode-toggle ripple" id="modeToggleBtn" aria-label="Open mode settings" title="Modes">Modes</button>
+            <div class="mode-menu" id="modeMenu" aria-hidden="true">
+              <label class="mode-item"><input type="checkbox" id="modeDark" /> Dark Mode</label>
+              <label class="mode-item"><input type="checkbox" id="modeRecruiter" /> Recruiter Mode</label>
+              <label class="mode-item"><input type="checkbox" id="modeFocus" /> Focus Mode</label>
+              <label class="mode-item"><input type="checkbox" id="modeFounder" /> Founder Mode</label>
+              <label class="mode-item"><input type="checkbox" id="modeInterview" /> Interview Mode</label>
+              <label class="mode-item"><input type="checkbox" id="modeMinimal" /> Minimal Mode</label>
+              <label class="mode-item"><input type="checkbox" id="modePerformance" /> Performance Mode</label>
+              <label class="mode-item"><input type="checkbox" id="modeMentor" /> Mentor Mode</label>
+              <label class="mode-item"><input type="checkbox" id="modeMotion" checked /> Rich Motion</label>
+              <p class="mode-summary" id="modeSummary">0 modes active</p>
+            </div>
+          </div>
+          <button class="shortcut-btn ripple" id="shortcutBtn" aria-label="Open shortcuts" title="Keyboard shortcuts">?</button>
+          <a class="nav-cta ripple" href="#contact">Hire Me</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero section" id="hero">
+        <div class="hero-bg"></div>
+        <canvas class="hero-particles" id="heroParticles" aria-hidden="true"></canvas>
+        <div class="container hero-grid">
+          <div class="hero-content reveal">
+            <p class="hero-kicker">Product-minded Engineer</p>
+            <p class="visitor-greeting" id="visitorGreeting">Welcome, Visitor</p>
+            <h1 class="hero-title">
+              I craft <span class="gradient-text">high-performance</span> digital products.
+            </h1>
+            <p class="hero-subtitle">
+              <span id="typedText" aria-live="polite"></span>
+              <span class="cursor" aria-hidden="true">|</span>
+            </p>
+            <div class="cta-row">
+              <a class="btn btn-primary ripple" href="#projects">View Projects</a>
+              <a class="btn btn-secondary ripple" href="assets/resuText is there. me.pdf" download>Download Resume</a>
+              <a class="btn btn-ghost ripple" href="#contact">Contact Me</a>
+            </div>
+            <div class="hero-tools">
+              <button class="tool-btn ripple" id="voiceIntroBtn" type="button">Listen Intro</button>
+              <button class="tool-btn ripple" id="exportBriefBtn" type="button">Export Recruiter Brief</button>
+              <button class="tool-btn ripple" id="startTourBtn" type="button">Take Tour</button>
+            </div>
+            <div class="live-visitor-pill" id="liveVisitorPill">Live viewers now: 127</div>
+            <div class="skill-marquee">
+              <div class="marquee-track">
+                <span>Java</span>
+                <span>Spring Boot</span>
+                <span>FastAPI</span>
+                <span>MySQL</span>
+                <span>JavaScript</span>
+                <span>System Design</span>
+                <span>AI Integration</span>
+                <span>Java</span>
+                <span>Spring Boot</span>
+                <span>FastAPI</span>
+                <span>MySQL</span>
+                <span>JavaScript</span>
+                <span>System Design</span>
+                <span>AI Integration</span>
+              </div>
+            </div>
+          </div>
+          <div class="hero-side reveal">
+            <div class="profile-card">
+              <div class="profile-photo">
+                <img src="assets/images/profile.svg" alt="Alex Carter profile photo" />
+              </div>
+              <p>Alex Carter</p>
+              <span>Full Stack Engineer</span>
+            </div>
+            <div class="floating-card card-a">Spring Boot APIs</div>
+            <div class="floating-card card-b">AI-Driven Features</div>
+            <div class="floating-card card-c">Cloud Deployments</div>
+            <div class="floating-card card-d">System Design</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section recruiter-snapshot" id="recruiter">
+        <div class="container">
+          <div class="snapshot-head reveal">
+            <h2>Recruiter Snapshot</h2>
+            <span class="hiring-pill">Open For Interviews</span>
+          </div>
+          <div class="streak-pill reveal" id="streakPill">Visit Streak: 1 day</div>
+          <div class="live-status reveal" id="liveStatus">
+            <span class="status-dot"></span>
+            <p id="statusText">Checking availability...</p>
+          </div>
+          <div class="snapshot-grid">
+            <article class="snapshot-card reveal">
+              <h3>Engineering Impact</h3>
+              <p>Reduced API latency by 42% and improved reliability for critical product flows.</p>
+            </article>
+            <article class="snapshot-card reveal">
+              <h3>Execution Speed</h3>
+              <p>Delivers production-ready features quickly with strong quality and observability.</p>
+            </article>
+            <article class="snapshot-card reveal">
+              <h3>Leadership Readiness</h3>
+              <p>Comfortable leading architecture discussions and owning end-to-end delivery.</p>
+            </article>
+          </div>
+          <div class="recruiter-actions reveal">
+            <button class="btn btn-primary ripple" id="copyEmailBtn" type="button">Copy Email</button>
+            <a class="btn btn-secondary ripple" href="mailto:hello@example.com?subject=Interview%20Opportunity">Schedule Interview</a>
+            <a class="btn btn-ghost ripple" href="assets/resume.pdf" download>Download Resume</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="viewer-lounge">
+        <div class="container">
+          <div class="section-head reveal">
+            <h2>Viewer Lounge</h2>
+            <p>Special content and feedback from people spending time on this portfolio.</p>
+          </div>
+          <div class="lounge-grid">
+            <article class="lounge-card reveal">
+              <h3>Daily Dev Quote</h3>
+              <p id="quoteText">"Great products are built by engineers who care about users and performance."</p>
+              <small id="quoteAuthor">- Engineering Note</small>
+              <button class="btn btn-small ripple" id="nextQuoteBtn" type="button">Next Quote</button>
+            </article>
+            <article class="lounge-card reveal">
+              <h3>Quick Feedback</h3>
+              <p>How does this portfolio feel?</p>
+              <div class="poll-options">
+                <button class="poll-btn" data-poll="wow" type="button">Wow</button>
+                <button class="poll-btn" data-poll="solid" type="button">Solid</button>
+                <button class="poll-btn" data-poll="improve" type="button">Needs More</button>
+              </div>
+              <div class="poll-results" id="pollResults"></div>
+            </article>
+            <article class="lounge-card reveal">
+              <h3>Daily Coding Challenge</h3>
+              <p id="challengeText">Loading challenge...</p>
+              <small id="challengeMeta">Difficulty: --</small>
+              <div class="challenge-actions">
+                <button class="btn btn-small ripple" id="newChallengeBtn" type="button">New Challenge</button>
+                <button class="btn btn-small ripple" id="copyChallengeBtn" type="button">Copy Challenge</button>
+              </div>
+            </article>
+            <article class="lounge-card reveal">
+              <h3>Daily Reward Drop</h3>
+              <p id="dailyDropText">Loading today's drop...</p>
+              <small id="dailyDropMeta">Next drop in --:--:--</small>
+              <div class="challenge-actions">
+                <button class="btn btn-small ripple" id="openDropBtn" type="button">Open Today's Drop</button>
+                <span class="mini-chip" id="dropStreakChip">Unique drops viewed: 0</span>
+              </div>
+            </article>
+            <article class="lounge-card reveal">
+              <h3>Achievement Badges</h3>
+              <p>Earn badges as you explore the portfolio experience.</p>
+              <div class="badge-grid" id="achievementGrid"></div>
+            </article>
+            <article class="lounge-card reveal">
+              <h3>Role-Based Recommender</h3>
+              <p>Pick a role to instantly jump to the most relevant project.</p>
+              <div class="reco-row">
+                <select id="roleSelect" aria-label="Select role">
+                  <option value="backend">Backend Engineer</option>
+                  <option value="fullstack">Full Stack Engineer</option>
+                  <option value="ai">AI Engineer</option>
+                  <option value="platform">Platform Engineer</option>
+                </select>
+                <button class="btn btn-small ripple" id="recommendProjectBtn" type="button">Recommend</button>
+              </div>
+              <small id="recommendationHint">Recommendation appears here.</small>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="about">
+        <div class="container">
+          <div class="section-head reveal">
+            <h2>About</h2>
+            <p>Engineering profile, education, milestones, and credibility signals.</p>
+          </div>
+          <div class="about-grid">
+            <article class="glass-card glow-card reveal">
+              <h3>Developer Introduction</h3>
+              <p>
+                Full stack engineer focused on backend architecture, developer experience, and polished UI systems.
+                I build reliable products that scale from MVP to enterprise traffic.
+              </p>
+            </article>
+            <article class="glass-card glow-card reveal">
+              <h3>Education</h3>
+              <p>B.Tech in Computer Science with focus on distributed systems, data engineering, and cloud computing.</p>
+            </article>
+            <article class="glass-card glow-card reveal">
+              <h3>Achievements</h3>
+              <p>Shipped 15+ production features, reduced API latency by 42%, and led architecture for multi-service apps.</p>
+            </article>
+            <article class="glass-card glow-card reveal">
+              <h3>Certifications</h3>
+              <p>AWS Cloud Practitioner, Oracle Java Foundations, and advanced API security and system design coursework.</p>
+            </article>
+          </div>
+          <div class="counter-grid reveal">
+            <div class="counter-card">
+              <p class="counter" data-target="28">0</p>
+              <span>Projects Delivered</span>
+            </div>
+            <div class="counter-card">
+              <p class="counter" data-target="36">0</p>
+              <span>Technologies Learned</span>
+            </div>
+            <div class="counter-card">
+              <p class="counter" data-target="5">0</p>
+              <span>Years Coding</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="skills">
+        <div class="container">
+          <div class="section-head reveal">
+            <h2>Skills</h2>
+            <p>Core technologies with practical production-level proficiency.</p>
+          </div>
+          <div class="skills-grid">
+            <article class="skill-card reveal" data-level="92">
+              <div class="skill-top"><span class="icon">☕</span><h3>Java</h3><span class="skill-level">92%</span></div>
+              <div class="progress"><span></span></div>
+            </article>
+            <article class="skill-card reveal" data-level="90">
+              <div class="skill-top"><span class="icon">🍃</span><h3>Spring Boot</h3><span class="skill-level">90%</span></div>
+              <div class="progress"><span></span></div>
+            </article>
+            <article class="skill-card reveal" data-level="88">
+              <div class="skill-top"><span class="icon">🗄️</span><h3>MySQL</h3><span class="skill-level">88%</span></div>
+              <div class="progress"><span></span></div>
+            </article>
+            <article class="skill-card reveal" data-level="91">
+              <div class="skill-top"><span class="icon">🐍</span><h3>Python</h3><span class="skill-level">91%</span></div>
+              <div class="progress"><span></span></div>
+            </article>
+            <article class="skill-card reveal" data-level="86">
+              <div class="skill-top"><span class="icon">⚡</span><h3>FastAPI</h3><span class="skill-level">86%</span></div>
+              <div class="progress"><span></span></div>
+            </article>
+            <article class="skill-card reveal" data-level="89">
+              <div class="skill-top"><span class="icon">🟨</span><h3>JavaScript</h3><span class="skill-level">89%</span></div>
+              <div class="progress"><span></span></div>
+            </article>
+            <article class="skill-card reveal" data-level="84">
+              <div class="skill-top"><span class="icon">🤖</span><h3>AI Integration</h3><span class="skill-level">84%</span></div>
+              <div class="progress"><span></span></div>
+            </article>
+            <article class="skill-card reveal" data-level="87">
+              <div class="skill-top"><span class="icon">🧩</span><h3>System Design</h3><span class="skill-level">87%</span></div>
+              <div class="progress"><span></span></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="projects">
+        <div class="container">
+          <div class="section-head reveal">
+            <h2>Project Showcase</h2>
+            <p>Selected builds focused on scalability, reliability, and product quality.</p>
+          </div>
+          <div class="project-tools reveal">
+            <div class="project-tabs" id="projectTabs">
+              <button class="tab-btn active" type="button" data-filter="all">All</button>
+              <button class="tab-btn" type="button" data-filter="backend">Backend</button>
+              <button class="tab-btn" type="button" data-filter="ai">AI</button>
+              <button class="tab-btn" type="button" data-filter="platform">Platform</button>
+            </div>
+            <div class="project-actions">
+              <select id="projectSort" class="project-sort" aria-label="Sort projects">
+                <option value="featured">Sort: Featured</option>
+                <option value="az">Sort: A-Z</option>
+                <option value="favorites">Sort: Favorites First</option>
+              </select>
+              <button class="btn btn-small ripple" id="randomProjectBtn" type="button">Random Project</button>
+              <button class="btn btn-small ripple" id="projectDensityBtn" type="button">Compact Cards</button>
+              <button class="btn btn-small ripple" id="projectAutoRotateBtn" type="button">Auto Spotlight</button>
+              <button class="btn btn-small ripple" id="projectExpandAllBtn" type="button">Expand All</button>
+              <button class="btn btn-small ripple" id="projectCollapseAllBtn" type="button">Collapse All</button>
+              <button class="btn btn-small ripple" id="projectCopyVisibleBtn" type="button">Copy Visible</button>
+              <button class="btn btn-small ripple" id="compareFavoritesBtn" type="button">Compare Favorites</button>
+              <button class="btn btn-small ripple" id="projectSaveViewBtn" type="button">Save View</button>
+              <button class="btn btn-small ripple" id="projectRestoreViewBtn" type="button">Restore View</button>
+            </div>
+            <input
+              type="search"
+              id="projectSearch"
+              class="project-search"
+              placeholder="Search projects by title, tech, or description..."
+              aria-label="Search projects"
+            />
+            <small id="projectResultMeta">3 projects visible • 0 favorites</small>
+          </div>
+          <div class="projects-grid">
+            <article
+              class="project-card reveal"
+              data-category="backend platform"
+              data-project="alpha"
+              data-architecture="Microservices with API Gateway, service discovery, and async event processing."
+              data-explanation="Built a high-throughput commerce platform that handles catalog sync, checkout workflows, and payment orchestration."
+              data-technologies="Spring Boot, Kafka, Redis, MySQL, Docker"
+              data-challenges="Optimized slow checkout bottlenecks using queue-based inventory reservation and caching."
+            >
+              <div class="project-image">Project Preview</div>
+              <div class="project-body">
+                <button class="fav-btn" type="button" data-fav="alpha" aria-label="Favorite Commerce Orchestrator">☆</button>
+                <h3>Commerce Orchestrator</h3>
+                <p>Scalable backend for modern online transactions and fulfillment.</p>
+                <div class="badge-row">
+                  <span>Spring Boot</span><span>Kafka</span><span>Redis</span>
+                </div>
+                <div class="project-links">
+                  <a href="#" class="text-link">GitHub</a>
+                  <button class="btn btn-small ripple">Live Demo</button>
+                </div>
+                <label class="compare-check"><input type="checkbox" class="compare-toggle" /> Compare</label>
+              </div>
+            </article>
+
+            <article
+              class="project-card reveal"
+              data-category="backend platform"
+              data-project="beta"
+              data-architecture="Monolith-to-modular migration with domain modules and contract-driven API boundaries."
+              data-explanation="Created an observability dashboard for engineering teams with real-time telemetry and alert summarization."
+              data-technologies="FastAPI, Python, PostgreSQL, WebSockets, Nginx"
+              data-challenges="Reduced noisy alerts by introducing priority scoring and anomaly grouping."
+            >
+              <div class="project-image">Project Preview</div>
+              <div class="project-body">
+                <button class="fav-btn" type="button" data-fav="beta" aria-label="Favorite OpsPulse Dashboard">☆</button>
+                <h3>OpsPulse Dashboard</h3>
+                <p>Real-time monitoring suite for distributed cloud applications.</p>
+                <div class="badge-row">
+                  <span>FastAPI</span><span>WebSockets</span><span>PostgreSQL</span>
+                </div>
+                <div class="project-links">
+                  <a href="#" class="text-link">GitHub</a>
+                  <button class="btn btn-small ripple">Live Demo</button>
+                </div>
+                <label class="compare-check"><input type="checkbox" class="compare-toggle" /> Compare</label>
+              </div>
+            </article>
+
+            <article
+              class="project-card reveal"
+              data-category="ai backend"
+              data-project="gamma"
+              data-architecture="Hybrid recommendation pipeline combining embedding retrieval and rule-based ranking."
+              data-explanation="Implemented AI-assisted content recommendations with low-latency inference and personalized feed generation."
+              data-technologies="JavaScript, Node API, Vector DB, OpenAI API, Vercel"
+              data-challenges="Improved relevance while controlling token cost with batched prompts and response caching."
+            >
+              <div class="project-image">Project Preview</div>
+              <div class="project-body">
+                <button class="fav-btn" type="button" data-fav="gamma" aria-label="Favorite SmartFeed Engine">☆</button>
+                <h3>SmartFeed Engine</h3>
+                <p>Intelligent recommendation platform with AI-enhanced ranking.</p>
+                <div class="badge-row">
+                  <span>AI APIs</span><span>Vector DB</span><span>JavaScript</span>
+                </div>
+                <div class="project-links">
+                  <a href="#" class="text-link">GitHub</a>
+                  <button class="btn btn-small ripple">Live Demo</button>
+                </div>
+                <label class="compare-check"><input type="checkbox" class="compare-toggle" /> Compare</label>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <div class="text-strip">
+        <div class="strip-track">
+          <span>Designing API ecosystems</span>
+          <span>Building production-grade systems</span>
+          <span>Focusing on clean code and performance</span>
+          <span>Designing API ecosystems</span>
+          <span>Building production-grade systems</span>
+          <span>Focusing on clean code and performance</span>
+        </div>
+      </div>
+
+      <section class="section" id="terminal">
+        <div class="container">
+          <div class="section-head reveal">
+            <h2>CMD Panel</h2>
+            <p>Interactive command interface. Try: help, about, skills, projects, contact, date, clear.</p>
+          </div>
+          <div class="cmd-panel reveal">
+            <div class="cmd-head">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+              <p>alex@portfolio:~</p>
+            </div>
+            <div class="cmd-output" id="cmdOutput" aria-live="polite">
+              <p><span class="prompt">C:\Portfolio&gt;</span> help</p>
+              <p>Available commands: help, about, skills, projects, contact, date, clear</p>
+            </div>
+            <form class="cmd-input-row" id="cmdForm">
+              <label class="prompt" for="cmdInput">C:\Portfolio&gt;</label>
+              <input id="cmdInput" type="text" autocomplete="off" placeholder="Type a command..." />
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <div class="text-strip text-strip-light">
+        <div class="strip-track reverse">
+          <span>Java</span>
+          <span>Spring Boot</span>
+          <span>FastAPI</span>
+          <span>System Design</span>
+          <span>AI Integrations</span>
+          <span>Cloud Deployments</span>
+          <span>Java</span>
+          <span>Spring Boot</span>
+          <span>FastAPI</span>
+          <span>System Design</span>
+          <span>AI Integrations</span>
+          <span>Cloud Deployments</span>
+        </div>
+      </div>
+
+      <section class="section" id="timeline">
+        <div class="container">
+          <div class="section-head reveal">
+            <h2>Timeline</h2>
+            <p>Education, internships, major projects, and key milestones.</p>
+          </div>
+          <div class="timeline">
+            <article class="timeline-item reveal-left">
+              <h3>2020 - B.Tech Computer Science</h3>
+              <p>Completed core CS education with focus on distributed systems and software architecture.</p>
+            </article>
+            <article class="timeline-item reveal-right">
+              <h3>2021 - Backend Internship</h3>
+              <p>Built internal APIs and query optimization tools for analytics team workloads.</p>
+            </article>
+            <article class="timeline-item reveal-left">
+              <h3>2023 - Launched Commerce Orchestrator</h3>
+              <p>Delivered a production microservice stack handling critical payment and checkout flows.</p>
+            </article>
+            <article class="timeline-item reveal-right">
+              <h3>2025 - Engineering Excellence Award</h3>
+              <p>Recognized for improving service reliability and reducing incident response time.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="testimonials">
+        <div class="container">
+          <div class="section-head reveal">
+            <h2>Testimonials</h2>
+            <p>Feedback from stakeholders and collaborators.</p>
+          </div>
+          <div class="testimonial-tools reveal">
+            <div class="testimonial-ops testimonial-ops-full">
+              <div class="testimonial-filters" id="testimonialFilters">
+                <button class="tab-btn active" type="button" data-view="all">All</button>
+                <button class="tab-btn" type="button" data-view="five">5 Star</button>
+                <button class="tab-btn" type="button" data-view="community">Community</button>
+              </div>
+              <div class="testimonial-sorting">
+                <select id="testimonialSort" class="project-sort" aria-label="Sort testimonials">
+                  <option value="featured">Sort: Featured</option>
+                  <option value="newest">Sort: Newest</option>
+                  <option value="rating">Sort: Highest Rating</option>
+                  <option value="helpful">Sort: Most Helpful</option>
+                </select>
+                <button class="btn btn-small ripple" id="toggleTestimonialAutoplay" type="button">Pause Auto</button>
+                <button class="btn btn-small ripple" id="openFeedbackBtn" type="button">Leave Feedback</button>
+              </div>
+              <div class="testimonial-advanced-controls">
+                <input type="search" id="testimonialSearch" class="project-search" placeholder="Search testimonials..." />
+                <select id="testimonialRoleFilter" class="project-sort" aria-label="Filter by role">
+                  <option value="all">Role: All</option>
+                  <option value="Recruiter">Recruiter</option>
+                  <option value="Hiring Manager">Hiring Manager</option>
+                  <option value="Engineer">Engineer</option>
+                  <option value="Founder">Founder</option>
+                  <option value="Product Manager">Product Manager</option>
+                  <option value="CTO">CTO</option>
+                  <option value="Engineering Manager">Engineering Manager</option>
+                </select>
+                <select id="testimonialMinRating" class="project-sort" aria-label="Minimum rating">
+                  <option value="1">Min Rating: 1+</option>
+                  <option value="2">Min Rating: 2+</option>
+                  <option value="3">Min Rating: 3+</option>
+                  <option value="4">Min Rating: 4+</option>
+                  <option value="5">Min Rating: 5</option>
+                </select>
+                <button class="btn btn-small ripple" id="shuffleTestimonialsBtn" type="button">Shuffle</button>
+                <button class="btn btn-small ripple" id="exportTestimonialsBtn" type="button">Export</button>
+                <button class="btn btn-small ripple" id="resetTestimonialsBtn" type="button">Reset Data</button>
+              </div>
+              <div class="testimonial-stats-bar" id="testimonialStatsBar">
+                <span>Total: <strong id="testimonialTotalCount">0</strong></span>
+                <span>Community: <strong id="testimonialCommunityCount">0</strong></span>
+                <span>Avg Rating: <strong id="testimonialAvgRating">0.0</strong></span>
+              </div>
+            </div>
+          </div>
+          <div class="carousel-shell reveal">
+            <button class="carousel-btn" id="prevTestimonial" aria-label="Previous testimonial">‹</button>
+            <div class="carousel-viewport">
+              <div class="carousel-track" id="testimonialTrack">
+                <article class="testimonial-card" data-source="featured" data-rating="5" data-ts="2026-01-10T10:00:00Z" data-id="seed-pm">
+                  <div class="avatar">PM</div>
+                  <p class="t-role">Product Manager</p>
+                  <p class="t-msg">Exceptional ownership and engineering discipline. The architecture decisions scaled beautifully.</p>
+                  <div class="stars">★★★★★</div>
+                  <button class="helpful-btn" type="button" data-helpful="seed-pm">Helpful <span>0</span></button>
+                </article>
+                <article class="testimonial-card" data-source="featured" data-rating="5" data-ts="2026-01-04T09:00:00Z" data-id="seed-cto">
+                  <div class="avatar">CTO</div>
+                  <p class="t-role">CTO</p>
+                  <p class="t-msg">Turned ambiguous product goals into a polished, measurable, production-ready system.</p>
+                  <div class="stars">★★★★★</div>
+                  <button class="helpful-btn" type="button" data-helpful="seed-cto">Helpful <span>0</span></button>
+                </article>
+                <article class="testimonial-card" data-source="featured" data-rating="5" data-ts="2025-12-17T16:00:00Z" data-id="seed-em">
+                  <div class="avatar">EM</div>
+                  <p class="t-role">Engineering Manager</p>
+                  <p class="t-msg">Strong technical depth with product sense. Fast execution without compromising quality.</p>
+                  <div class="stars">★★★★★</div>
+                  <button class="helpful-btn" type="button" data-helpful="seed-em">Helpful <span>0</span></button>
+                </article>
+              </div>
+              <div class="carousel-dots" id="testimonialDots"></div>
+            </div>
+            <button class="carousel-btn" id="nextTestimonial" aria-label="Next testimonial">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="services">
+        <div class="container">
+          <div class="section-head reveal">
+            <h2>What I Bring</h2>
+            <p>Capabilities recruiters and hiring managers expect from a modern product engineer.</p>
+          </div>
+          <div class="services-grid">
+            <article class="service-card reveal">
+              <h3>Backend Systems</h3>
+              <p>Production APIs, caching, observability, and event-driven flows built for scale and reliability.</p>
+            </article>
+            <article class="service-card reveal">
+              <h3>Product Frontend</h3>
+              <p>Polished user interfaces with fast rendering, accessibility, and conversion-focused UX details.</p>
+            </article>
+            <article class="service-card reveal">
+              <h3>System Design</h3>
+              <p>Architecture decisions grounded in tradeoffs, throughput, fault tolerance, and delivery speed.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="impact">
+        <div class="container">
+          <div class="section-head reveal">
+            <h2>Impact Highlights</h2>
+            <p>Measured outcomes delivered across product, platform, and performance.</p>
+          </div>
+          <div class="impact-grid">
+            <article class="impact-card reveal">
+              <h3>-42%</h3>
+              <p>API latency reduction in high-traffic services.</p>
+            </article>
+            <article class="impact-card reveal">
+              <h3>99.95%</h3>
+              <p>Service availability with better observability and failover strategy.</p>
+            </article>
+            <article class="impact-card reveal">
+              <h3>3x</h3>
+              <p>Faster feature delivery using modular architecture and tooling.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="workflow">
+        <div class="container">
+          <div class="section-head reveal">
+            <h2>Execution Workflow</h2>
+            <p>How I turn business goals into production-ready engineering outcomes.</p>
+          </div>
+          <div class="workflow-grid">
+            <article class="workflow-card reveal">
+              <span>01</span>
+              <h3>Discover</h3>
+              <p>Define constraints, success metrics, and architecture options.</p>
+            </article>
+            <article class="workflow-card reveal">
+              <span>02</span>
+              <h3>Build</h3>
+              <p>Ship clean, tested, and observable implementation in fast iterations.</p>
+            </article>
+            <article class="workflow-card reveal">
+              <span>03</span>
+              <h3>Optimize</h3>
+              <p>Measure in production and improve performance, reliability, and UX.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="faq">
+        <div class="container">
+          <div class="section-head reveal">
+            <h2>Hiring FAQ</h2>
+            <p>Quick answers for recruiters and teams evaluating fit.</p>
+          </div>
+          <div class="faq-list reveal">
+            <details class="faq-item">
+              <summary>What roles am I targeting?</summary>
+              <p>Full Stack Engineer and Backend Engineer roles focused on product-led teams.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Can I lead architecture and execution?</summary>
+              <p>Yes. I handle discovery, implementation, observability, and post-launch optimization end-to-end.</p>
+            </details>
+            <details class="faq-item">
+              <summary>How quickly can I contribute?</summary>
+              <p>I can usually ship meaningful production improvements within the first 2-3 weeks.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="contact">
+        <div class="container">
+          <div class="section-head reveal">
+            <h2>Contact</h2>
+            <p>Let’s discuss product ideas, architecture, or engineering leadership roles.</p>
+          </div>
+          <div class="contact-grid">
+            <form class="contact-form glass-card reveal">
+              <div class="form-meter">
+                <div class="form-meter-bar"><span id="formMeterFill"></span></div>
+                <small id="formMeterText">Readiness: 0%</small>
+              </div>
+              <label for="name">Name</label>
+              <input id="name" type="text" placeholder="Your name" required />
+              <label for="email">Email</label>
+              <input id="email" type="email" placeholder="you@example.com" required />
+              <label for="message">Message</label>
+              <textarea id="message" rows="5" placeholder="Tell me about your project..." required></textarea>
+              <small id="draftStatus">Draft not saved yet.</small>
+              <button class="btn btn-primary ripple" type="submit">Send Message</button>
+            </form>
+            <div class="contact-aside glass-card reveal">
+              <h3>Open To Opportunities</h3>
+              <p>Backend Engineer, Full Stack Engineer, and Product-focused Software Engineer roles.</p>
+              <p class="availability">Usually replies within 24 hours.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <aside class="quick-dock" id="quickDock" aria-label="Section quick navigation">
+      <a href="#hero" class="dock-dot active" data-target="hero" aria-label="Home"></a>
+      <a href="#projects" class="dock-dot" data-target="projects" aria-label="Projects"></a>
+      <a href="#services" class="dock-dot" data-target="services" aria-label="Services"></a>
+      <a href="#recruiter" class="dock-dot" data-target="recruiter" aria-label="Recruiter Snapshot"></a>
+      <a href="#contact" class="dock-dot" data-target="contact" aria-label="Contact"></a>
+    </aside>
+
+    <section class="note-widget" id="noteWidget">
+      <button class="note-toggle" id="noteToggle" aria-label="Toggle recruiter notes">Recruiter Notes</button>
+      <div class="note-panel" id="notePanel">
+        <label for="recruiterNote">Private Notes</label>
+        <textarea id="recruiterNote" rows="6" placeholder="Write quick points before sharing this profile..."></textarea>
+        <div class="note-actions">
+          <button class="btn btn-small ripple" id="saveNoteBtn" type="button">Save</button>
+          <button class="btn btn-small ripple" id="clearNoteBtn" type="button">Clear</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="accent-panel" id="accentPanel" aria-label="Accent color selector">
+      <button class="accent-swatch swatch-blue active" data-accent="blue" aria-label="Blue accent"></button>
+      <button class="accent-swatch swatch-teal" data-accent="teal" aria-label="Teal accent"></button>
+      <button class="accent-swatch swatch-orange" data-accent="orange" aria-label="Orange accent"></button>
+      <button class="accent-action" id="randomAccentBtn" type="button">Random</button>
+      <button class="accent-action" id="multiAccentBtn" type="button">Multi-color</button>
+    </div>
+
+    <aside class="analytics-panel" id="analyticsPanel" aria-label="Engagement analytics">
+      <h3>Live Engagement</h3>
+      <p>Time on page: <strong id="statTime">00:00</strong></p>
+      <p>Sections explored: <strong id="statSections">0</strong></p>
+      <p>Interactions: <strong id="statInteractions">0</strong></p>
+      <p>Completion: <strong id="statCompletion">0%</strong></p>
+      <div class="completion-track"><span id="completionFill"></span></div>
+      <p>Score: <strong id="statScore">0</strong></p>
+      <p>Rank: <strong id="statRank">Explorer</strong></p>
+      <button class="btn btn-small ripple" id="openRecapBtn" type="button">Session Recap</button>
+    </aside>
+
+    <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+    <div class="celebration-burst" id="celebrationBurst" aria-hidden="true"></div>
+
+    <div class="gift-progress" id="giftProgress">
+      <p id="giftProgressText">Gift unlock in 75s</p>
+      <div class="gift-progress-bar"><span id="giftProgressFill"></span></div>
+    </div>
+
+    <div class="gift-modal" id="giftModal" aria-hidden="true">
+      <div class="gift-overlay" id="giftOverlay"></div>
+      <div class="gift-content">
+        <button class="gift-close" id="giftClose" aria-label="Close gift modal">×</button>
+        <h3>Your Viewer Gift</h3>
+        <p>Thanks for staying. Gifts unlock in levels:</p>
+        <div class="gift-vault" id="giftVault">
+          <article class="gift-item">
+            <h4>Interview Rapid Sheet</h4>
+            <small>Unlocks at 30s</small>
+            <p>Compact backend/fullstack interview prompts.</p>
+            <button class="btn btn-small ripple claim-gift" data-gift="rapid-sheet" data-unlock="30" type="button" disabled>
+              Locked
+            </button>
+          </article>
+          <article class="gift-item">
+            <h4>System Design Flash Pack</h4>
+            <small>Unlocks at 45s</small>
+            <p>Practice scenarios with API + scaling hints.</p>
+            <button class="btn btn-small ripple claim-gift" data-gift="flash-pack" data-unlock="45" type="button" disabled>
+              Locked
+            </button>
+          </article>
+          <article class="gift-item">
+            <h4>Productivity Prompt Kit</h4>
+            <small>Unlocks at 75s</small>
+            <p>Daily developer prompts for growth and focus.</p>
+            <button class="btn btn-small ripple claim-gift" data-gift="prompt-kit" data-unlock="75" type="button" disabled>
+              Locked
+            </button>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <button class="next-section-btn ripple" id="nextSectionBtn" type="button">Next Section ↓</button>
+
+    <div class="recap-modal" id="recapModal" aria-hidden="true">
+      <div class="recap-overlay" id="recapOverlay"></div>
+      <div class="recap-content">
+        <button class="recap-close" id="closeRecap" aria-label="Close recap">×</button>
+        <h3>Session Recap</h3>
+        <ul id="recapList"></ul>
+        <button class="btn btn-small ripple" id="copyRecapBtn" type="button">Copy Recap</button>
+      </div>
+    </div>
+
+    <aside class="compare-drawer" id="compareDrawer" aria-label="Project compare">
+      <div class="compare-head">
+        <h3>Project Compare</h3>
+        <button type="button" id="clearCompareBtn">Clear</button>
+      </div>
+      <div class="compare-grid" id="compareGrid">
+        <p>Select up to 2 projects to compare.</p>
+      </div>
+    </aside>
+
+    <div class="shortcuts-modal" id="shortcutsModal" aria-hidden="true">
+      <div class="shortcuts-overlay" id="shortcutsOverlay"></div>
+      <div class="shortcuts-content">
+        <button class="shortcuts-close" id="closeShortcuts" aria-label="Close shortcuts">×</button>
+        <h3>Keyboard Shortcuts</h3>
+        <ul>
+          <li><span>/</span> Focus project search</li>
+          <li><span>Ctrl/Cmd + K</span> Focus CMD panel</li>
+          <li><span>Ctrl/Cmd + P</span> Open command palette</li>
+          <li><span>?</span> Open this shortcuts modal</li>
+          <li><span>Esc</span> Close modals</li>
+          <li><span>ArrowUp/Down</span> CMD history</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="palette-modal" id="paletteModal" aria-hidden="true">
+      <div class="palette-overlay" id="paletteOverlay"></div>
+      <div class="palette-content">
+        <input id="paletteInput" type="text" placeholder="Type a command or section..." autocomplete="off" />
+        <div class="palette-list" id="paletteList"></div>
+      </div>
+    </div>
+
+    <button class="back-to-top ripple" id="backToTop" aria-label="Back to top">↑</button>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <p>© 2026 Alex Carter. All rights reserved.</p>
+        <div class="footer-social">
+          <a href="https://github.com/" target="_blank" rel="noreferrer" aria-label="GitHub" class="footer-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 .5a12 12 0 0 0-3.79 23.39c.6.12.82-.26.82-.58v-2.04c-3.34.73-4.04-1.42-4.04-1.42-.55-1.38-1.33-1.75-1.33-1.75-1.08-.74.08-.73.08-.73 1.2.08 1.83 1.23 1.83 1.23 1.06 1.82 2.8 1.29 3.49.98.11-.77.42-1.29.76-1.59-2.67-.31-5.47-1.34-5.47-5.95 0-1.31.47-2.38 1.23-3.22-.12-.3-.53-1.54.12-3.2 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.9.12 3.2.76.84 1.23 1.91 1.23 3.22 0 4.62-2.8 5.64-5.48 5.95.43.37.81 1.1.81 2.22v3.29c0 .32.22.71.83.58A12 12 0 0 0 12 .5Z"
+              />
+            </svg>
+          </a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer" aria-label="LinkedIn" class="footer-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95v5.66H9.34V9h3.42v1.56h.05c.48-.9 1.65-1.85 3.39-1.85 3.62 0 4.29 2.38 4.29 5.47v6.27ZM5.32 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14ZM7.1 20.45H3.54V9H7.1v11.45ZM22.22 0H1.77C.8 0 0 .77 0 1.72v20.56C0 23.23.8 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z"
+              />
+            </svg>
+          </a>
+          <a href="https://x.com/" target="_blank" rel="noreferrer" aria-label="X" class="footer-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18.9 2h3.4l-7.4 8.46L23.6 22h-6.8l-5.33-6.97L5.37 22H2l7.93-9.07L.74 2h6.97l4.82 6.37L18.9 2Zm-1.2 18h1.88L6.69 3.9H4.66L17.7 20Z" />
+            </svg>
+          </a>
+          <a href="mailto:hello@example.com" aria-label="Email" class="footer-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M2 4h20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm0 2v.01L12 13l10-6.99V6H2Zm20 12V8.28l-9.43 6.6a1 1 0 0 1-1.14 0L2 8.28V18h20Z"
+              />
+            </svg>
+          </a>
+          <a href="https://wa.me/919999999999" target="_blank" rel="noreferrer" aria-label="WhatsApp" class="footer-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12.04 2C6.57 2 2.13 6.36 2.13 11.73c0 1.89.56 3.73 1.62 5.32L2 22l5.17-1.7a10.04 10.04 0 0 0 4.87 1.25h.01c5.47 0 9.92-4.37 9.92-9.74C21.96 6.36 17.51 2 12.04 2Zm5.78 13.82c-.24.67-1.36 1.24-1.89 1.32-.49.08-1.11.11-1.8-.1-.42-.14-.96-.31-1.66-.61-2.91-1.24-4.8-4.14-4.95-4.34-.14-.2-1.18-1.55-1.18-2.96 0-1.41.74-2.11 1-2.39.26-.29.57-.35.76-.35.19 0 .38 0 .55.01.18.01.42-.07.66.48.24.57.82 1.94.89 2.08.07.14.12.31.02.51-.1.2-.15.32-.31.49-.15.17-.33.38-.47.51-.15.15-.31.31-.13.6.18.29.79 1.29 1.7 2.08 1.17 1.03 2.15 1.35 2.45 1.5.3.15.47.13.65-.08.18-.2.76-.87.96-1.17.2-.29.4-.25.67-.15.28.1 1.74.81 2.04.96.3.15.5.22.57.34.07.12.07.72-.17 1.39Z"
+              />
+            </svg>
+          </a>
+          <a href="https://t.me/" target="_blank" rel="noreferrer" aria-label="Telegram" class="footer-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M9.78 15.36 9.4 20.7c.55 0 .8-.24 1.1-.53l2.65-2.53 5.49 4.02c1.01.56 1.72.27 1.99-.94l3.61-16.9.01-.01c.31-1.45-.52-2.02-1.5-1.65L1.37 9.4c-1.41.55-1.39 1.34-.24 1.7l5.48 1.71L19.33 4.8c.6-.39 1.15-.17.7.22"
+              />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <div class="modal" id="projectModal" aria-hidden="true">
+      <div class="modal-overlay" id="closeModalOverlay"></div>
+      <div class="modal-content">
+        <button class="modal-close" id="closeModalBtn" aria-label="Close modal">×</button>
+        <h3 id="modalTitle">Project Title</h3>
+        <div class="modal-shot">Screenshot Placeholder</div>
+        <p><strong>Architecture:</strong> <span id="modalArchitecture"></span></p>
+        <p><strong>Explanation:</strong> <span id="modalExplanation"></span></p>
+        <p><strong>Technologies:</strong> <span id="modalTech"></span></p>
+        <p><strong>Challenges Solved:</strong> <span id="modalChallenges"></span></p>
+      </div>
+    </div>
+
+    <div class="feedback-exit-modal" id="feedbackExitModal" aria-hidden="true">
+      <div class="feedback-exit-overlay" id="feedbackExitOverlay"></div>
+      <div class="feedback-exit-content">
+        <button class="feedback-close" id="closeFeedbackBtn" aria-label="Close feedback">×</button>
+        <p class="feedback-kicker">Before You Go</p>
+        <h3>Share quick feedback</h3>
+        <p class="feedback-copy">Help improve this portfolio in 20 seconds.</p>
+        <div class="feedback-timer">
+          <p id="feedbackTimerText">Time left: 90s</p>
+          <div class="feedback-timer-bar"><span id="feedbackTimerFill"></span></div>
+          <button class="btn btn-small ripple" id="extendFeedbackBtn" type="button">+30s</button>
+        </div>
+        <form id="testimonialForm" class="feedback-form">
+          <div class="testimonial-form-grid">
+            <input id="testimonialName" type="text" placeholder="Your name" maxlength="28" required />
+            <select id="testimonialRole" required>
+              <option value="Recruiter" selected>Recruiter</option>
+              <option value="Hiring Manager">Hiring Manager</option>
+              <option value="Engineer">Engineer</option>
+              <option value="Founder">Founder</option>
+            </select>
+          </div>
+          <textarea id="testimonialMessage" rows="3" maxlength="240" placeholder="Share your feedback..." required></textarea>
+          <div class="testimonial-meta">
+            <div class="rating-input" id="ratingInput">
+              <button type="button" data-rate="1">★</button>
+              <button type="button" data-rate="2">★</button>
+              <button type="button" data-rate="3">★</button>
+              <button type="button" data-rate="4">★</button>
+              <button type="button" data-rate="5" class="active">★</button>
+            </div>
+            <small id="testimonialCount">240 chars left</small>
+          </div>
+          <div class="feedback-mood" id="feedbackMood">
+            <button type="button" class="mood-btn active" data-mood="Loved it">😍</button>
+            <button type="button" class="mood-btn" data-mood="Nice">🙂</button>
+            <button type="button" class="mood-btn" data-mood="Good">😌</button>
+            <button type="button" class="mood-btn" data-mood="Needs tweaks">🤔</button>
+          </div>
+          <div class="feedback-tags" id="feedbackTags">
+            <button type="button" class="feedback-tag" data-tag="Design">Design</button>
+            <button type="button" class="feedback-tag" data-tag="Performance">Performance</button>
+            <button type="button" class="feedback-tag" data-tag="Projects">Projects</button>
+            <button type="button" class="feedback-tag" data-tag="Navigation">Navigation</button>
+            <button type="button" class="feedback-tag" data-tag="Content">Content</button>
+          </div>
+          <div class="feedback-templates" id="feedbackTemplates">
+            <button type="button" class="feedback-template">Great visual design and smooth flow.</button>
+            <button type="button" class="feedback-template">Strong backend-first projects and impact metrics.</button>
+            <button type="button" class="feedback-template">Navigation is clean; add more real project screenshots.</button>
+          </div>
+          <div class="feedback-readiness">
+            <span>Readiness</span>
+            <div class="feedback-readiness-bar"><span id="feedbackReadinessFill"></span></div>
+            <small id="feedbackReadinessText">0%</small>
+          </div>
+          <p class="feedback-quality" id="feedbackQuality">Quality: Starter</p>
+          <div class="feedback-form-actions">
+            <button class="btn btn-primary ripple" type="submit">Send Feedback</button>
+            <button class="btn btn-ghost ripple" id="skipFeedbackBtn" type="button">Skip</button>
+            <button class="btn btn-small ripple" id="laterFeedbackBtn" type="button">Remind Later</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="feedback-thanks-page" id="feedbackThanksPage" aria-hidden="true">
+
+      <div class="feedback-thanks-card">
+        <p class="feedback-kicker">Feedback Received</p>
+        <h3>Thank you for helping improve this portfolio.</h3>
+        <p>Your input was saved and added to the testimonials stream.</p>
+        <p class="thanks-meta" id="thanksMeta">You have submitted 0 feedback entries.</p>
+        <div class="thanks-level">
+          <p id="thanksLevelText">Community Level: L1</p>
+          <div class="thanks-level-bar"><span id="thanksLevelFill"></span></div>
+        </div>
+        <div class="thanks-badges">
+          <span>Community Contributor</span>
+          <span>Product Feedback Partner</span>
+          <span>Experience Builder</span>
+        </div>
+        <p class="thanks-spotlight" id="thanksSpotlight">Spotlight unlock pending...</p>
+        <div class="thanks-rewards" id="thanksRewards">
+          <article class="thanks-reward">
+            <h4>Priority Callback Track</h4>
+            <p>Unlocked after 2 feedback submissions.</p>
+          </article>
+          <article class="thanks-reward">
+            <h4>Architecture Notes Access</h4>
+            <p>Unlocked after 3 feedback submissions.</p>
+          </article>
+          <article class="thanks-reward">
+            <h4>Product Teardown Brief</h4>
+            <p>Unlocked after 4 feedback submissions.</p>
+          </article>
+        </div>
+        <p class="thanks-countdown" id="thanksCountdown">Returning in 8s...</p>
+        <div class="thanks-actions">
+          <button class="btn btn-small ripple" id="copyPortfolioLinkBtn" type="button">Copy Portfolio Link</button>
+          <a class="btn btn-small ripple" href="#testimonials" id="jumpTestimonialsBtn">View Testimonials</a>
+          <button class="btn btn-small ripple" id="openGiftFromThanksBtn" type="button">Open Gift Vault</button>
+          <button class="btn btn-small ripple" id="copySessionIdBtn" type="button">Copy Session ID</button>
+          <button class="btn btn-small ripple" id="copyThanksSummaryBtn" type="button">Copy Thanks Summary</button>
+        </div>
+        <button class="btn btn-primary ripple" id="closeThanksPageBtn" type="button">Back To Portfolio</button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
